@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#122921"><meta name="description" content="StockPilot — a responsive inventory operations dashboard with stock tracking, reorder alerts and activity history.">
+<title>StockPilot — Inventory workspace</title><link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+ <a class="brand" href="#overview"><span class="brandmark">S<span>.</span></span><span>stockpilot<small>INVENTORY WORKSPACE</small></span></a>
+ <div class="workspace"><span class="workspace-icon">N</span><div><strong>Northwood Supply</strong><small>Demo workspace</small></div></div>
+ <nav aria-label="Main navigation">
+ <p>WORKSPACE</p>
+ <button class="nav active" data-view="overview"><span>◈</span> Overview</button>
+ <button class="nav" data-view="inventory"><span>▤</span> Inventory</button>
+ <button class="nav" data-view="alerts"><span>◎</span> Reorder alerts <b id="nav-alerts"></b></button>
+ <button class="nav" data-view="activity"><span>◷</span> Activity</button>
+ </nav>
+ <div class="sidebar-bottom"><div class="data-status"><span class="status-dot"></span><div><strong id="source-label">Loading catalog</strong><small id="source-detail">Preparing your workspace</small></div></div><button class="reset" id="reset-demo">Reset demo data</button><p>StockPilot v1.0</p></div>
+</aside>
+<main id="main" tabindex="-1">
+ <header class="topbar"><div class="crumb"><button aria-label="Toggle navigation" id="menu-toggle" class="icon-btn mobile-only">☰</button><span>Workspace</span><span class="slash">/</span><strong id="breadcrumb">Overview</strong></div><div class="top-actions"><span class="demo-pill"><i></i> Interactive demo</span><span class="avatar" title="Demo user">SP</span></div></header>
+ <section class="content">
+ <div class="page-heading"><div><p class="eyebrow">OPERATIONS / STOCK CONTROL</p><h1 id="page-title">Inventory overview<span>.</span></h1><p id="page-subtitle">Track your stock, spot shortages and keep production moving.</p></div><div class="heading-actions"><button class="button secondary" id="export">↓ Export CSV</button><button class="button primary" id="add">＋ Add item</button></div></div>
+ <div id="overview" class="view">
+ <div class="metrics">
+ <article class="metric"><div class="metric-head">Total inventory value <span>＄</span></div><strong id="total-value">—</strong><small>Across all stock categories</small></article>
+ <article class="metric"><div class="metric-head">Active SKUs <span>▤</span></div><strong id="sku-count">—</strong><small>Distinct inventory items</small></article>
+ <article class="metric"><div class="metric-head">Units on hand <span>▦</span></div><strong id="unit-count">—</strong><small>Total available quantity</small></article>
+ <article class="metric alert-metric"><div class="metric-head">Reorder alerts <span>◎</span></div><strong id="alert-count">—</strong><small id="alert-caption">Items at or below threshold</small></article>
+ </div>
+ <div class="charts">
+ <article class="panel"><div class="panel-heading"><div><h2>Inventory value by category</h2><p>On-hand value, Canadian dollars</p></div><span class="panel-chip">CAD</span></div><div id="category-chart" class="chart"></div></article>
+ <article class="panel health-panel"><div class="panel-heading"><div><h2>Stock health</h2><p>Availability across all SKUs</p></div></div><div class="donut-wrap"><div id="donut" class="donut"><div><strong id="health-percent">—</strong><small>In stock</small></div></div><div id="health-legend" class="health-legend"></div></div><button class="text-btn" id="go-alerts">Review reorder alerts →</button></article>
+ </div>
+ </div>
+ <article id="inventory-panel" class="panel inventory-panel">
+ <div class="panel-heading inventory-heading"><div><h2 id="table-title">Stock inventory</h2><p id="table-description">Manage inventory levels and item details.</p></div><span class="panel-chip" id="item-count">0 items</span></div>
+ <div class="filters"><label class="search"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="Search item, SKU or location…" aria-label="Search inventory"></label><select id="category-filter" aria-label="Filter by category"><option value="">All categories</option></select><select id="status-filter" aria-label="Filter by stock status"><option value="">All statuses</option><option>In stock</option><option>Low stock</option><option>Out of stock</option></select><select id="sort" aria-label="Sort inventory"><option value="name">Sort: Name</option><option value="sku">SKU</option><option value="quantity">Stock ↑</option><option value="value">Value ↓</option></select></div>
+ <div class="table-scroll"><table><thead><tr><th>Item / SKU</th><th>Category</th><th>Location</th><th>Stock</th><th>Unit cost</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="inventory-body"></tbody></table></div><div id="empty" class="empty" hidden>No matching items. Try changing your filters.</div><div class="table-footer"><span id="table-summary"></span><span>All values in CAD</span></div>
+ </article>
+ <article id="activity-panel" class="panel" hidden><div class="panel-heading"><div><h2>Activity history</h2><p>Changes made in this browser session and saved locally.</p></div></div><div id="activity-list"></div></article>
+ <footer>StockPilot <span>·</span> Public portfolio demo <span>·</span> Your edits stay in this browser.</footer>
+ </section>
+</main>
+</div>
+<dialog id="item-dialog"><form id="item-form"><div class="dialog-top"><div><h2 id="dialog-title">Add inventory item</h2><p>Enter the item details and stock settings.</p></div><button class="icon-btn" type="button" id="close-dialog" aria-label="Close">×</button></div><div class="form-grid">
+<label>SKU <input name="id" required maxlength="30" placeholder="SP-013"></label>
+<label>Item name <input name="name" required maxlength="100" placeholder="Item name"></label>
+<label>Category <select name="category" required></select></label>
+<label>Location <input name="location" required maxlength="30" placeholder="A-01"></label>
+<label>Quantity <input name="quantity" type="number" min="0" max="1000000" step="1" required value="0"></label>
+<label>Reorder point <input name="minimum" type="number" min="0" max="1000000" step="1" required value="10"></label>
+<label>Unit cost (CAD) <input name="cost" type="number" min="0" max="1000000" step=".01" required value="0"></label>
+<label>Unit <input name="unit" required value="piece" maxlength="20"></label>
+</div><p id="form-error" role="alert"></p><div class="dialog-actions"><button class="button danger" type="button" id="delete-item" hidden>Delete item</button><span></span><button type="button" class="button secondary" id="cancel">Cancel</button><button type="submit" class="button primary">Save item</button></div></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
